@@ -1,0 +1,5 @@
+package com.carservice.reminder.service;
+
+public class ReminderService {
+
+}

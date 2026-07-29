@@ -1,0 +1,5 @@
+package com.carservice.reminder.entity;
+
+public class Reminder {
+
+}

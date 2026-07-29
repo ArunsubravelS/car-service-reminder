@@ -1,0 +1,7 @@
+package com.carservice.reminder.repository;
+
+public interface ReminderRepository extends JpaRepository<Reminder,Long>{
+
+    List<Reminder> findByVehicleId(Long vehicleId);
+
+}

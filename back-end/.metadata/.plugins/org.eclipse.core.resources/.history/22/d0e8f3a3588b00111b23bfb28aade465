@@ -1,0 +1,14 @@
+package com.carservice.reminder.dto;
+
+public class ReminderRequest {
+
+    private Long vehicleId;
+
+    private String reminderType;
+
+    private LocalDate lastServiceDate;
+
+    private Integer lastServiceKm;
+
+    // getters & setters
+}

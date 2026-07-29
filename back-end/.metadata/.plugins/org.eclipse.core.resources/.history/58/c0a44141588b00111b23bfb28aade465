@@ -1,0 +1,26 @@
+import java.time.LocalDate;
+
+@Entity
+@Table(name="reminders")
+public class Reminder {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    private Long vehicleId;
+
+    private String reminderType;
+
+    private LocalDate lastServiceDate;
+
+    private LocalDate nextServiceDate;
+
+    private Integer lastServiceKm;
+
+    private Integer nextServiceKm;
+
+    private String status;
+
+    // Generate Getters & Setters
+}

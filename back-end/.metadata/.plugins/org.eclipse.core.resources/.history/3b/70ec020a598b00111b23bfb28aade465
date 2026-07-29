@@ -1,0 +1,13 @@
+package com.carservice.reminder.service;
+
+public class ReminderService {
+	
+	public ReminderResponse createReminder(ReminderRequest request)
+
+	public List<ReminderResponse> getReminders(Long vehicleId)
+
+	public ReminderResponse updateReminder(Long id, ReminderRequest request)
+
+	public void deleteReminder(Long id)
+
+}

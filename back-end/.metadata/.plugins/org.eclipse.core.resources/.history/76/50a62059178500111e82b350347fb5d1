@@ -1,0 +1,5 @@
+package com.carservice.vehicle.repository;
+
+public class VehicleRepository {
+
+}

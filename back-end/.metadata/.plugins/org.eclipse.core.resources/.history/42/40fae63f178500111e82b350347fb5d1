@@ -1,0 +1,19 @@
+package com.carservice.vehicle.dto;
+
+import java.time.LocalDate;
+
+public class VehicleResponse {
+
+    private Long id;
+    private String brand;
+    private String model;
+    private String registrationNumber;
+    private String fuelType;
+    private Integer currentKm;
+    private Integer serviceInterval;
+    private LocalDate lastServiceDate;
+
+    public VehicleResponse() {}
+
+    // Generate getters and setters
+}

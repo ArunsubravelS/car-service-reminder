@@ -1,0 +1,5 @@
+package com.carservice.vehicle.dto;
+
+public class VehicleRequest {
+
+}

@@ -1,0 +1,37 @@
+package com.carservice.user.service;
+
+import com.carservice.user.dto.RegisterRequest;
+import com.carservice.user.dto.UserResponse;
+import com.carservice.user.entity.User;
+import com.carservice.user.repository.UserRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+
+@Service
+@RequiredArgsConstructor
+public class UserService {
+
+    private final UserRepository repository;
+
+    public UserResponse register(RegisterRequest request){
+
+        if(repository.findByEmail(request.getEmail()).isPresent()){
+            throw new RuntimeException("Email already exists");
+        }
+
+        User user = User.builder()
+                .fullName(request.getFullName())
+                .email(request.getEmail())
+                .password(request.getPassword())
+                .build();
+
+        User saved = repository.save(user);
+
+        return UserResponse.builder()
+                .id(saved.getId())
+                .fullName(saved.getFullName())
+                .email(saved.getEmail())
+                .build();
+    }
+
+}

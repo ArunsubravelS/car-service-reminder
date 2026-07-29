@@ -1,0 +1,5 @@
+package com.carservice.reminder.repository;
+
+public class ReminderRepository {
+
+}

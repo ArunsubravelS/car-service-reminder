@@ -1,0 +1,16 @@
+package com.carservice.reminder.service;
+
+import com.carservice.reminder.dto.ReminderRequest;
+import com.carservice.reminder.dto.ReminderResponse;
+
+public interface ReminderService {
+	
+	public ReminderResponse createReminder(ReminderRequest request);
+
+	public List<ReminderResponse> getReminders(Long vehicleId)
+
+	public ReminderResponse updateReminder(Long id, ReminderRequest request)
+
+	public void deleteReminder(Long id)
+
+}
