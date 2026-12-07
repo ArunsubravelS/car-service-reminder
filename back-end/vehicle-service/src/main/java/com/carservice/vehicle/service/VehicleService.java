@@ -6,6 +6,8 @@ import com.carservice.vehicle.entity.Vehicle;
 import com.carservice.vehicle.repository.VehicleRepository;
 
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,19 +40,16 @@ public class VehicleService {
 
     }
 
-    public List<VehicleResponse> getVehicles(Long userId) {
+	@GetMapping("/user/{userId}")
+	public List<VehicleResponse> getVehicles(@PathVariable Long userId) {
 
-        List<Vehicle> vehicles = repository.findByUserId(userId);
+		List<Vehicle> vehicles = repository.findByUserId(userId);
 
-        List<VehicleResponse> response = new ArrayList<>();
+		List<VehicleResponse> responses = vehicles.stream()
+				.map(vehicle -> new VehicleResponse(vehicle.getId(), vehicle.getBrand(), vehicle.getModel())).toList();
 
-        for (Vehicle vehicle : vehicles) {
-            response.add(mapToResponse(vehicle));
-        }
-
-        return response;
-
-    }
+		return responses;
+	}
 
     public VehicleResponse getVehicle(Long id) {
 
